@@ -1,6 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Network, X } from 'lucide-react';
-import { ArrowScrollbar } from '@/components/ui/arrow-scrollbar';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { stillness } from '../figures/shared';
 import type { VizApi } from '../visualizer/ExecutionVisualizer';
@@ -217,8 +216,6 @@ export function ScrollyLayout({ theme, children }: { theme: string; children: Re
           </aside>
         </div>
 
-        {/* The dot column keeps the length the write-up's rail has always had. */}
-        <ArrowScrollbar length={(height) => Math.min(height * 0.46, 380)} />
 
         <button
           type="button"
