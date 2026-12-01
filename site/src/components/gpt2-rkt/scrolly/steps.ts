@@ -34,13 +34,13 @@ export const SCENES = {
 
 export type StepId = keyof typeof SCENES;
 
-/** The document tabs' entries: chapter starts, in reading order. */
-export const TOC: { id: StepId; label: string }[] = [
+/** The outline's entries, in reading order. `sub` entries sit under the chapter above them. */
+export const TOC: { id: StepId; label: string; sub?: boolean }[] = [
   { id: 'intro', label: 'Intro' },
   { id: 'forward-pass', label: 'Forward pass' },
-  { id: 'tokenize', label: 'Tokens' },
-  { id: 'block', label: 'Block' },
-  { id: 'logits', label: 'Logits' },
+  { id: 'tokenize', label: 'Tokens', sub: true },
+  { id: 'block', label: 'Block', sub: true },
+  { id: 'logits', label: 'Logits', sub: true },
   { id: 'kv-cache', label: 'KV cache' },
   { id: 'parallelism', label: 'Parallelism' },
   { id: 'read-the-code', label: 'Code' },

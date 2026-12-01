@@ -29,7 +29,7 @@
   max-width: var(--sc-max);
 }
 
-/* Room on the right for the document tabs, which sit at the window edge. */
+/* Room on the right for the page outline, which sits at the window edge. */
 @media (min-width: 1100px), (min-width: 900px) and (orientation: landscape) {
   .wu-root.is-scrolly .wu-main {
     padding-right: max(var(--wu-gutter), 60px);
@@ -632,59 +632,102 @@
   from { opacity: 0; transform: translateY(-2px); }
 }
 
-/* ---------- document tabs and the return pill ---------- */
+/* ---------- page outline and the return pill ---------- */
 
-/* Index tabs down the window's right edge. The current chapter's is pulled out and inked;
-   the others stay tucked in until hovered. Hidden wherever the page stacks. */
+/* The page outline, Notion-style. At rest: a column of short lines down the window's right
+   edge, the current entry long and dark. Hover or focus opens a card with the chapter names.
+   Hidden wherever the page stacks. */
 .sc-doc-tabs {
   position: fixed;
   top: 50%;
   right: 0;
   z-index: 30;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 5px;
-  max-height: calc(100vh - 120px);
+  padding: 18px 16px 18px 28px; /* the hover target is bigger than the lines */
   transform: translateY(-50%);
 }
 
-.sc-doc-tab {
-  writing-mode: vertical-rl;
-  padding: 12px 6px 12px 7px;
+.sc-doc-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.sc-doc-line {
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--fg);
+  opacity: 0.22;
+  transition: width var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out);
+}
+
+.sc-doc-line[data-sub] {
+  width: 12px;
+}
+
+.sc-doc-line[data-current] {
+  width: 28px;
+  opacity: 0.9;
+}
+
+.sc-doc-card {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  min-width: 176px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
   border: 1px solid var(--sc-hair);
-  border-right: 0;
-  border-radius: 8px 0 0 8px;
+  border-radius: 12px;
   background: var(--bg);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.35), 0 2px 6px -2px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(8px, -50%) scale(0.98);
+  transform-origin: right center;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur) var(--ease-out);
+}
+
+.sc-doc-tabs:hover .sc-doc-card,
+.sc-doc-tabs:focus-within .sc-doc-card {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(0, -50%) scale(1);
+}
+
+.sc-doc-tabs:hover .sc-doc-lines,
+.sc-doc-tabs:focus-within .sc-doc-lines {
+  opacity: 0;
+}
+
+.sc-doc-item {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 7px;
   color: var(--muted);
-  font: 500 11px/1 var(--sc-ui);
-  letter-spacing: 0.03em;
-  white-space: nowrap;
+  font: 500 13px/1.3 var(--sc-ui);
   text-decoration: none;
-  transform: translateX(5px);
-  transition:
-    transform var(--dur) var(--ease-out),
-    background-color var(--dur) var(--ease-out),
-    color var(--dur) var(--ease-out);
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   -webkit-tap-highlight-color: transparent;
 }
 
-.sc-doc-tab:hover,
-.sc-doc-tab:focus-visible {
+.sc-doc-item[data-sub] {
+  padding-left: 22px;
+}
+
+.sc-doc-item:hover,
+.sc-doc-item:focus-visible {
+  background: var(--sc-hair);
   color: var(--fg);
-  transform: translateX(0);
+  outline: none;
 }
 
-.sc-doc-tab:focus-visible {
-  outline: 2px solid var(--fg);
-  outline-offset: -2px;
-}
-
-.sc-doc-tab[data-current] {
-  border-color: var(--fg);
-  background: var(--fg);
-  color: var(--bg);
-  transform: translateX(-5px);
+.sc-doc-item[data-current] {
+  color: var(--fg);
 }
 
 @media (max-width: 1099px) and (orientation: portrait), (max-width: 899px), (max-height: 560px) {
@@ -694,7 +737,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sc-doc-tab {
+  .sc-doc-line,
+  .sc-doc-lines,
+  .sc-doc-card,
+  .sc-doc-item {
     transition: none;
   }
 }
@@ -958,7 +1004,7 @@
 
   .wu-root.is-scrolly .wu-main,
   .wu-root.is-scrolly .wu-nav {
-    padding-right: 60px; /* only the document tabs' width */
+    padding-right: 60px; /* only the outline's width */
   }
 
   /* Breathing room on the write-up's outer edge only. The grid columns are unchanged,
