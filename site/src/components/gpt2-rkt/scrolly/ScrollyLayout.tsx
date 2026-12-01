@@ -5,6 +5,7 @@ import { stillness } from '../figures/shared';
 import type { VizApi } from '../visualizer/ExecutionVisualizer';
 import { advance as advanceStage, LAST_STEP, retreat as retreatStage, stageLabel } from '../visualizer/executionState';
 import { useVizCore } from '../visualizer/useVizCore';
+import { DocTabs } from './DocTabs';
 import { NodeMath } from './NodeMath';
 import { CARDS, STEP_CARD } from './stackCards';
 import { PlayBar } from './PlayBar';
@@ -216,6 +217,7 @@ export function ScrollyLayout({ theme, children }: { theme: string; children: Re
           </aside>
         </div>
 
+        <DocTabs active={active} />
 
         <button
           type="button"

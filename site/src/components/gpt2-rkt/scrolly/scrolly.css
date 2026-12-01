@@ -29,7 +29,7 @@
   max-width: var(--sc-max);
 }
 
-/* Room on the right for the mercury rail, which sits at the window edge. */
+/* Room on the right for the document tabs, which sit at the window edge. */
 @media (min-width: 1100px), (min-width: 900px) and (orientation: landscape) {
   .wu-root.is-scrolly .wu-main {
     padding-right: max(var(--wu-gutter), 60px);
@@ -632,7 +632,72 @@
   from { opacity: 0; transform: translateY(-2px); }
 }
 
-/* ---------- mercury rail and the return pill ---------- */
+/* ---------- document tabs and the return pill ---------- */
+
+/* Index tabs down the window's right edge. The current chapter's is pulled out and inked;
+   the others stay tucked in until hovered. Hidden wherever the page stacks. */
+.sc-doc-tabs {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  max-height: calc(100vh - 120px);
+  transform: translateY(-50%);
+}
+
+.sc-doc-tab {
+  writing-mode: vertical-rl;
+  padding: 12px 6px 12px 7px;
+  border: 1px solid var(--sc-hair);
+  border-right: 0;
+  border-radius: 8px 0 0 8px;
+  background: var(--bg);
+  color: var(--muted);
+  font: 500 11px/1 var(--sc-ui);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  text-decoration: none;
+  transform: translateX(5px);
+  transition:
+    transform var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sc-doc-tab:hover,
+.sc-doc-tab:focus-visible {
+  color: var(--fg);
+  transform: translateX(0);
+}
+
+.sc-doc-tab:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: -2px;
+}
+
+.sc-doc-tab[data-current] {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+  transform: translateX(-5px);
+}
+
+@media (max-width: 1099px) and (orientation: portrait), (max-width: 899px), (max-height: 560px) {
+  .sc-doc-tabs {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-doc-tab {
+    transition: none;
+  }
+}
 
 .sc-return {
   position: fixed;
@@ -893,7 +958,7 @@
 
   .wu-root.is-scrolly .wu-main,
   .wu-root.is-scrolly .wu-nav {
-    padding-right: 60px; /* only the mercury rail's width */
+    padding-right: 60px; /* only the document tabs' width */
   }
 
   /* Breathing room on the write-up's outer edge only. The grid columns are unchanged,

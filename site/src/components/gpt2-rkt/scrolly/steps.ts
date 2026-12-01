@@ -34,7 +34,7 @@ export const SCENES = {
 
 export type StepId = keyof typeof SCENES;
 
-/** The rail's entries: chapter starts, in reading order. */
+/** The document tabs' entries: chapter starts, in reading order. */
 export const TOC: { id: StepId; label: string }[] = [
   { id: 'intro', label: 'Intro' },
   { id: 'forward-pass', label: 'Forward pass' },
