@@ -2,8 +2,8 @@ import { SCENES, TOC, type StepId } from './steps';
 
 const ORDER = Object.keys(SCENES) as StepId[];
 
-/** The tab for whatever step is on the reading line: the last chapter start at or before it. */
-function tabFor(active: StepId): StepId {
+/** The entry for whatever step is on the reading line: the last one at or before it. */
+function entryFor(active: StepId): StepId {
   const at = ORDER.indexOf(active);
   let current = TOC[0]?.id ?? active;
   for (const entry of TOC) {
@@ -22,28 +22,44 @@ function goTo(id: StepId) {
 }
 
 /**
- * Vertical document tabs on the window's right edge, one per chapter, like the index tabs
- * on a folder. The chapter being read sits pulled out; the rest are tucked in until hovered.
+ * The page outline on the window's right edge. At rest it is a column of short lines, one per
+ * entry, the one being read drawn long and dark. Hovering or tabbing into it opens a card
+ * listing the chapters by name, in the style of Notion's page outline.
  */
 export function DocTabs({ active }: { active: StepId }) {
-  const current = tabFor(active);
+  const current = entryFor(active);
   return (
     <nav className="sc-doc-tabs" aria-label="Chapters">
-      {TOC.map(({ id, label }) => (
-        <a
-          key={id}
-          href={`#${id}`}
-          className="sc-doc-tab"
-          data-current={id === current ? '' : undefined}
-          aria-current={id === current ? 'location' : undefined}
-          onClick={(event) => {
-            event.preventDefault();
-            goTo(id);
-          }}
-        >
-          {label}
-        </a>
-      ))}
+      <div className="sc-doc-lines" aria-hidden="true">
+        {TOC.map(({ id, sub }) => (
+          <span
+            key={id}
+            className="sc-doc-line"
+            data-sub={sub ? '' : undefined}
+            data-current={id === current ? '' : undefined}
+          />
+        ))}
+      </div>
+
+      <ul className="sc-doc-card">
+        {TOC.map(({ id, label, sub }) => (
+          <li key={id}>
+            <a
+              href={`#${id}`}
+              className="sc-doc-item"
+              data-sub={sub ? '' : undefined}
+              data-current={id === current ? '' : undefined}
+              aria-current={id === current ? 'location' : undefined}
+              onClick={(event) => {
+                event.preventDefault();
+                goTo(id);
+              }}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 }
