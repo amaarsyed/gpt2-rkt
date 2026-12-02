@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1090" height="640" viewBox="-70 -40 1090 640" role="img" aria-label="How gpt2-rkt works: the prompt is tokenized and embedded, passes through twelve transformer blocks, then the final norm and tied logits, then the sampler, whose next token loops back into the embedding.">
+<defs><filter id="wobble" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1300" height="800"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter></defs>
+<rect x="-70" y="-40" width="1090" height="640" fill="#ffffff"/>
+<style>.shape{filter:url(#wobble)}</style>
+<rect class="shape" x="-30" y="185" width="830" height="215" rx="16" fill="#f9eefc" stroke="#ae3ec9" stroke-width="3"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Shantell Sans','Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" font-size="17" font-weight="400" fill="#1d1d1d"></text>
+<text text-anchor="start" dominant-baseline="central" font-family="'Shantell Sans','Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" font-size="20" font-weight="600" fill="#ae3ec9"><tspan x="-10" y="378.0">block.rkt × 12</tspan></text>
+<rect class="shape" x="0" y="0" width="190" height="70" rx="35.0" fill="#ffffff" stroke="#1d1d1d" stroke-width="3"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Shantell Sans','Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" font-size="17" font-weight="400" fill="#1d1d1d"><tspan x="95.0" y="35.0">Once upon a time</tspan></text>
+<rect class="shape" x="270" y="0" width="210" height="70" rx="10" fill="#eef1fd" stroke="#4465e9" stroke-width="3"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Shantell Sans','Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" font-size="17" font-weight="400" fill="#1d1d1d"><tspan x="375.0" y="24.4">tokenizer.rkt</tspan><tspan x="375.0" y="45.6">byte-level BPE</tspan></text>
+<rect class="shape" x="560" y="0" width="210" height="70" rx="10" fill="#eef1fd" stroke="#4465e9" stroke-width="3"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Shantell Sans','Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" font-size="17" font-weight="400" fill="#1d1d1d"><tspan x="665.0" y="24.4">embed.rkt</tspan><tspan x="665.0" y="45.6">token + position</tspan></text>
+<rect class="shape" x="0" y="265" width="70" height="90" rx="10" fill="#f3f4f5" stroke="#9fa8b2" stroke-width="3"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Shantell Sans','Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" font-size="17" font-weight="400" fill="#1d1d1d"><tspan x="35.0" y="310.0">LN₁</tspan></text>
+<rect class="shape" x="100" y="265" width="200" height="90" rx="10" fill="#fcecec" stroke="#e03131" stroke-width="3"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Shantell Sans','Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" font-size="17" font-weight="400" fill="#1d1d1d"><tspan x="200.0" y="288.8">attention.rkt</tspan><tspan x="200.0" y="310.0">QKV · KV cache</tspan><tspan x="200.0" y="331.2">causal attention</tspan></text>
+<circle class="shape" cx="352" cy="310" r="22" fill="#fff" stroke="#1d1d1d" stroke-width="3"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Shantell Sans','Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" font-size="22" font-weight="400" fill="#1d1d1d"><tspan x="352" y="310.0">+</tspan></text>
+<rect class="shape" x="404" y="265" width="70" height="90" rx="10" fill="#f3f4f5" stroke="#9fa8b2" stroke-width="3"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Shantell Sans','Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" font-size="17" font-weight="400" fill="#1d1d1d"><tspan x="439.0" y="310.0">LN₂</tspan></text>
+<rect class="shape" x="504" y="265" width="190" height="90" rx="10" fill="#e6f4ef" stroke="#099268" stroke-width="3"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Shantell Sans','Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" font-size="17" font-weight="400" fill="#1d1d1d"><tspan x="599.0" y="288.8">nn.rkt</tspan><tspan x="599.0" y="310.0">MLP · GELU</tspan><tspan x="599.0" y="331.2">futures</tspan></text>
+<circle class="shape" cx="746" cy="310" r="22" fill="#fff" stroke="#1d1d1d" stroke-width="3"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Shantell Sans','Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" font-size="22" font-weight="400" fill="#1d1d1d"><tspan x="746" y="310.0">+</tspan></text>
+<rect class="shape" x="120" y="470" width="240" height="80" rx="10" fill="#eef1fd" stroke="#4465e9" stroke-width="3"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Shantell Sans','Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" font-size="17" font-weight="400" fill="#1d1d1d"><tspan x="240.0" y="499.4">model.rkt</tspan><tspan x="240.0" y="520.6">final LN · tied logits</tspan></text>
+<rect class="shape" x="470" y="470" width="240" height="80" rx="10" fill="#eef1fd" stroke="#4465e9" stroke-width="3"/>
+<text text-anchor="middle" dominant-baseline="central" font-family="'Shantell Sans','Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" font-size="17" font-weight="400" fill="#1d1d1d"><tspan x="590.0" y="499.4">generate.rkt</tspan><tspan x="590.0" y="520.6">greedy or top-k</tspan></text>
+<path class="shape" d="M190 35 L270 35" fill="none" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="shape" d="M270 35 L259.7 41.2" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M270 35 L259.7 28.8" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M480 35 L560 35" fill="none" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="shape" d="M560 35 L549.7 41.2" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M560 35 L549.7 28.8" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M665 70 L665 125 L35 125 L35 263" fill="none" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="shape" d="M35 263 L28.8 252.7" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M35 263 L41.2 252.7" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M70 310 L100 310" fill="none" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="shape" d="M100 310 L89.7 316.2" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M100 310 L89.7 303.8" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M300 310 L330 310" fill="none" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="shape" d="M330 310 L319.7 316.2" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M330 310 L319.7 303.8" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M374 310 L404 310" fill="none" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="shape" d="M404 310 L393.7 316.2" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M404 310 L393.7 303.8" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M474 310 L504 310" fill="none" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="shape" d="M504 310 L493.7 316.2" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M504 310 L493.7 303.8" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M694 310 L724 310" fill="none" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="shape" d="M724 310 L713.7 316.2" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M724 310 L713.7 303.8" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M746 332 L746 430 L240 430 L240 468" fill="none" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="shape" d="M240 468 L233.8 457.7" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M240 468 L246.2 457.7" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M360 510 L470 510" fill="none" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="shape" d="M470 510 L459.7 516.2" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M470 510 L459.7 503.8" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M710 510 L860 510 L860 35 L772 35" fill="none" stroke="#e8870e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="shape" d="M772 35 L782.3 28.8" stroke="#e8870e" stroke-width="3" stroke-linecap="round"/>
+<path class="shape" d="M772 35 L782.3 41.2" stroke="#e8870e" stroke-width="3" stroke-linecap="round"/>
+<text text-anchor="start" dominant-baseline="central" font-family="'Shantell Sans','Comic Sans MS','Chalkboard SE','Segoe Print','Bradley Hand',cursive" font-size="18" font-weight="400" fill="#e8870e"><tspan x="880" y="260.8">next token,</tspan><tspan x="880" y="283.2">one row</tspan></text>
+</svg>

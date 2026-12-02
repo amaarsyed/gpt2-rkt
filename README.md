@@ -73,22 +73,9 @@ It prints the new text, not the prompt. The continuation shown at the top is the
 
 ## How it works
 
-```mermaid
-flowchart TB
-    P(["Once upon a time"]) --> T["tokenizer.rkt<br/>byte-level BPE"]
-    T --> E["embed.rkt<br/>token + position"]
-    E --> B
-    subgraph B ["block.rkt × 12"]
-        direction LR
-        L1["LN₁"] --> A["attention.rkt<br/>QKV · KV cache · causal attention"]
-        A --> R1(("+"))
-        R1 --> L2["LN₂"] --> M["nn.rkt<br/>MLP · GELU · futures"]
-        M --> R2(("+"))
-    end
-    B --> F["model.rkt<br/>final LN · tied logits"]
-    F --> G["generate.rkt<br/>greedy or top-k"]
-    G -. next token, one row .-> E
-```
+<p align="center">
+  <img alt="How gpt2-rkt works: the prompt is tokenized and embedded, passes through twelve transformer blocks, then the final norm and tied logits, then the sampler, whose next token loops back into the embedding." src="docs/assets/how-it-works.svg" width="100%">
+</p>
 
 The prompt is encoded with GPT-2's byte-level BPE. Token and position embeddings are added. Then come twelve pre-norm blocks, a final layer norm, and an output head tied to the token table. The first call fills a key/value cache sized to the request, and every later token runs as a single row. Sampling is greedy, or temperature with an optional top-k.
 
