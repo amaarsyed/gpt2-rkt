@@ -18,5 +18,5 @@
     <circle cx="1100" cy="250" r="9" fill="#3fb37f"/><circle cx="1100" cy="250" r="3.5" fill="#121210"/>
   </g>
   <text x="96" y="214" fill="#ecebe6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="84" font-weight="500" letter-spacing="-2.5">GPT-2 in Racket <tspan fill="#f5c400">λ</tspan></text>
-  <text x="100" y="268" fill="#8f8d86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26">124M parameters · pure Racket · no BLAS, no FFI</text>
+  <text x="100" y="268" fill="#8f8d86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26">124M parameters · checked against PyTorch</text>
 </svg>
