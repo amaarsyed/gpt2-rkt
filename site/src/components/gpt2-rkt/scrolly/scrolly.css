@@ -2279,3 +2279,12 @@
   --accent: #f5c400;
   --accent-foreground: #1c1b19;
 }
+
+/* The title stays on one line, λ included, however narrow the column is. */
+.wu-root.is-scrolly .wu-header {
+  container-type: inline-size;
+}
+
+.wu-root.is-scrolly .wu-header h1 {
+  font-size: min(54px, 9.6cqi);
+}
