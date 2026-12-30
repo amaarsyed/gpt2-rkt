@@ -34,7 +34,7 @@ export const NAV = [
 /** Things built, each with its write-up. Shared write-ups are linked from both authors' sites. */
 export const BUILDS = [
   {
-    title: 'gpt-2 in racket',
+    title: 'gpt-2 inference model',
     href: '/gpt2-rkt.html',
     partner: { name: 'abdullah', href: 'https://abdullahehsan.vercel.app/' },
   },

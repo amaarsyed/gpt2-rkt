@@ -1,4 +1,4 @@
-# GPT-2 in Racket: the write-up
+# GPT-2 Inference Model: the write-up
 
 Live at **https://gpt2-rkt.vercel.app**.
 

@@ -176,7 +176,7 @@ export function Writeup() {
           <Step id="intro">
           <Reveal>
             <header className="wu-header">
-              <h1>GPT-2 in Racket λ</h1>
+              <h1>GPT-2 Inference Model λ</h1>
               <p className="wu-deck">A 124M-parameter language model, running in pure Racket.</p>
               <p className="wu-byline">
                 by{' '}
